@@ -1,4 +1,4 @@
-const CACHE = "arc-infinity-online-v8";
+const CACHE = "arc-infinity-online-v8-fix1";
 const CORE = ["./", "./index.html", "./styles.css", "./app.js", "./config.js", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", event => { event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE))); self.skipWaiting(); });
 self.addEventListener("activate", event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith("arc-") && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())); });
