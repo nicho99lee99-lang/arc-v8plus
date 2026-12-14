@@ -153,6 +153,11 @@ function useExercise(name){const x=exerciseCatalog.find(e=>e.name===name);if(!x)
 // Authentication and cloud sync. Configure config.js with a Supabase project.
 const ARC_CONFIG=window.ARC_CONFIG||{};
 const supabaseReady=!!(window.supabase&&ARC_CONFIG.url&&ARC_CONFIG.anonKey&&!String(ARC_CONFIG.url).includes("YOUR_")&&!String(ARC_CONFIG.anonKey).includes("YOUR_"));
+console.log("ARC CONFIG:", window.ARC_CONFIG);
+console.log("SUPABASE LIBRARY:", window.supabase);
+console.log("URL:", ARC_CONFIG.url);
+console.log("KEY:", !!ARC_CONFIG.anonKey);
+console.log("READY:", supabaseReady);
 const sb=supabaseReady?window.supabase.createClient(ARC_CONFIG.url,ARC_CONFIG.anonKey):null;
 let arcUser=null,authMode="login",offlineMode=false,cloudTimer=null,isCloudLoading=false;
 function toggleAuthMode(){authMode=authMode==="login"?"signup":"login";$("#authTitle").textContent=authMode==="login"?"Sign in to ARC":"Create your ARC account";$("#authSubtitle").textContent=authMode==="login"?"Your progress, synced securely across devices.":"Create an account to sync your progress.";$("#authName").style.display=authMode==="signup"?"block":"none";$("#authPassword").autocomplete=authMode==="signup"?"new-password":"current-password";$("#authSubmit").textContent=authMode==="signup"?"Create account":"Sign in";$("#authSwitchText").textContent=authMode==="signup"?"Already have an account?":"New to ARC?";$("#authSwitch").textContent=authMode==="signup"?"Sign in":"Create account"}
